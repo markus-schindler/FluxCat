@@ -13,9 +13,7 @@ __email__ = "schindlerdrmarkus@gmail.com"
 __status__ = "Development"
 
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.pyplot import figure
-from math import exp, log, pi
+from math import exp, pi
 class ChemiSorption:
     def __init__(self, temperature, fluid_density, contaminant, outlet, feed_flow, diameter, length, bed_density, void_fraction, bodenstein, film, total_capacity):
         # Fluid properties
@@ -70,7 +68,8 @@ class ChemiSorption:
     # Slope calculation
     def flux(self, Q0, Q1, Q2, Q3, u):
         if (Q2 - Q1 == 0):
-            return 10
+            # Flat gradient: no limiter needed (upwind-like behavior)
+            return 0.0
         else:
             if (u > 0):
                 # For velocity greater zero u > 0
@@ -132,7 +131,7 @@ class ChemiSorption:
         for i in range(1, self.ndt):
             for j in range(4, self.mdx):
                 self.C[j-2][i] = self.flux_lim(self.C[j-4][i-1], self.C[j-3][i-1], self.C[j-2][i-1], self.C[j-1][i-1], self.C[j][i-1], self.CFL, \
-                                               self.velocity(self.C[j-2][j-1])) - self.dispersion(self.C[j-4][i-1], self.C[j-3][i-1], self.C[j-2][i-1], self.D_ax)
+                                               self.velocity(self.C[j-2][i-1])) - self.dispersion(self.C[j-4][i-1], self.C[j-3][i-1], self.C[j-2][i-1], self.D_ax)
 
         # Proper boundary calculation
         for k in range(1, self.ndt):
@@ -156,6 +155,8 @@ class ChemiSorption:
     
     # Time for reaching outlet specification
     def outlet_time(self):
+        """Hours until the outlet specification is reached, or None."""
         for itervar in range(self.ndt):
             if self.level[itervar] >= self.outlet and self.time[itervar] >= 0:
                 return float(self.time[itervar])
+        return None

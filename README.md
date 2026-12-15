@@ -28,8 +28,6 @@ The solver handles the challenges of high-gradient solutions and numerical oscil
 *   **CFL Condition (Courant–Friedrichs–Lewy):** Dynamic time-stepping and spatial discretization are calculated based on the CFL condition to ensure numerical stability.
 *   **Non-Linear Coupling:** The engine accounts for the non-linear interdependence between velocity fields and concentration gradients.
 
-In the crypto space, high correlation is often mistaken for causation. **CausCrypto** addresses this by implementing a multi-stage statistical pipeline:
-
 ### 2. Software Architecture
 FluxCat is engineered with a clear **separation of concerns**, following a decoupled Model-View architecture:
 

@@ -280,10 +280,16 @@ class Designtool(FloatLayout):
         try:
             model.simulation()
             time_duration_hour = model.outlet_time()
+            if time_duration_hour is None:
+                # Outlet specification never reached within the simulated time window
+                self.time_duration_hour.text = 'Not reached'
+                self.time_duration_day.text = 'Not reached'
+                self.time_duration_month.text = 'Not reached'
+                return
             self.time_duration_hour.text = f'{time_duration_hour:.2f} hours'
             self.time_duration_day.text = f'{time_duration_hour / 24:.2f} days'
             self.time_duration_month.text = f'{time_duration_hour / (24 * 30.4375):.2f} months'
-        except:
+        except Exception:  # noqa: BLE001 - any failure must not crash the GUI
             self.dismiss_popup()
         
 class FluxCatApp(App):
