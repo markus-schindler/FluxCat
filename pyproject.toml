@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluxcat"
+version = "0.1.0"
+description = "High-Fidelity Numerical Solver for Non-Linear Transport Phenomena"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Markus Schindler", email = "schindlerdrmarkus@gmail.com" }]
+dependencies = [
+    "kivy>=2.1.0",
+    "numpy>=2.0",
+]
+
+[project.scripts]
+fluxcat = "FluxCat:main"
+
+[tool.setuptools.packages.find]
+where = ["."]

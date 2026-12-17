@@ -4,17 +4,18 @@
 # content.kv: "FluxCat GUI using kivy for simulation of poisoning / degradation for catalytic fixed beds"
 
 # Author: "Markus Schindler"
-# Copyright: "Copyright 2025"
+# Copyright: "Copyright 2026"
 
 # License: "MIT License"
-# Version: "0.1.0"
+# Version: "0.1.1"
 # Maintainer: "Markus Schindler"
 # Email: "schindlerdrmarkus@gmail.com"
 # Status: "Development"
 
-##########################
+# ---------------------- #
 # Preamble - Definitions #
-##########################
+# ---------------------- #
+
 <Button>:
     font_size: 13
     color: 1, 1, 1, 1
@@ -65,9 +66,11 @@
             on_release: root.dismiss()
 
 <Designtool>:
-    ##################
+    
+    # -------------- #
     # Section Header #
-    ##################
+    # -------------- #
+    
     padding: 10
     spacing: 10
     canvas.before:
@@ -78,88 +81,99 @@
             size: self.size 
             source: "network.png"
     
-    #############################
+    # ------------------------- #
     # Variables for Temperature #
-    #############################
+    # ------------------------- #
+    
     feed_temperature_input: feed_temperature_input_id
     feed_celsius_toggle: feed_celsius_toggle_id
     feed_fahrenheit_toggle: feed_fahrenheit_toggle_id
     feed_kelvin_toggle: feed_kelvin_toggle_id
 
-    ###############################
+    # --------------------------- #
     # Variables for Fluid Density #
-    ###############################
+    # --------------------------- #
+    
     feed_density_input: feed_density_input_id
     feed_kilogrampercubicmeter_toggle: feed_kilogrampercubicmeter_toggle_id
     feed_kilogramperliter_toggle: feed_kilogramperliter_toggle_id
     feed_poundpercubicfeet_toggle: feed_poundpercubicfeet_toggle_id
 
-    ##############################
+    # -------------------------- #
     # Variables for Poison Level #
-    ##############################
+    # -------------------------- #
+    
     feed_level_input: feed_level_input_id
     feed_ppm_toggle: feed_ppm_toggle_id
     feed_milligramperliter_toggle: feed_milligramperliter_toggle_id
     feed_percent_toggle: feed_percent_toggle_id
     
-    ########################
+    # -------------------- #
     # Variables for Outlet #
-    ########################
+    # -------------------- #
+    
     feed_outlet_input: feed_outlet_input_id
     feed_ppm_toggle2: feed_ppm_toggle2_id
     feed_milligramperliter_toggle2: feed_milligramperliter_toggle2_id
     feed_percent_toggle2: feed_percent_toggle2_id
 
-    ######################
+    # ------------------ #
     # Variables for Flow #
-    ######################
+    # ------------------ #
+    
     process_flow_input: process_flow_input_id
     process_kilogramperhour_toggle: process_kilogramperhour_toggle_id
     process_literpermin_toggle: process_literpermin_toggle_id
     process_poundperhour_toggle: process_poundperhour_toggle_id
 
-    ##########################
+    # ---------------------- #
     # Variables for Diameter #
-    ##########################
+    # ---------------------- #
+    
     process_diameter_input: process_diameter_input_id
     process_meter_toggle: process_meter_toggle_id
     process_feet_toggle: process_feet_toggle_id
     process_inch_toggle: process_inch_toggle_id
 
-    ########################
+    # -------------------- #
     # Variables for Length #
-    ########################
+    # -------------------- #
+    
     process_length_input: process_length_input_id
     process_meter_toggle2: process_meter_toggle2_id
     process_feet_toggle2: process_feet_toggle2_id
     process_inch_toggle2: process_inch_toggle2_id
 
-    ##############################
+    # -------------------------- #
     # Variables for Bulk Density #
-    ##############################
+    # -------------------------- #
+    
     process_density_input: process_density_input_id
     process_kilogrampercubicmeter_toggle: process_kilogrampercubicmeter_toggle_id
     process_kilogramperliter_toggle: process_kilogramperliter_toggle_id
     process_poundpercubicfeet_toggle: process_poundpercubicfeet_toggle_id
 
-    #####################################
+    # --------------------------------- #
     # Variables for Bed Characteristics #
-    #####################################
+    # --------------------------------- #
+    
     bed_void_fraction: bed_void_fraction_id
     bed_bodenstein: bed_bodenstein_id
     bed_film_diffusion: bed_film_diffusion_id
     bed_capacity: bed_capacity_id
 
-    ####################
+    # ---------------- #
     # Output Variables #
-    ####################
+    # ---------------- #
+    
     time_duration_hour: time_duration_hour_id
     time_duration_day: time_duration_day_id
     time_duration_month: time_duration_month_id
 
-    ################
+    # ------------ #
     # Section Main #
-    ################
+    # ------------ #
+    
     Label:
         markup: True
         text: '[b]FluxCat BED DESIGN | Catalyst Poisoning / Degradation[/b]'
@@ -168,21 +182,21 @@
         pos_hint: {'center_x': 0.5, 'y': 0.9}
 
     Label:
-        text: 'v. 0.1.0'
+        text: 'v. 0.1.1'
         font_size: 17
         size_hint: 0.1, 0.05
         pos_hint: {'x': 0.9, 'y': 0.95}
 
     Label:
-        text: "This simulator is only provided for demonstration purposes. The user assumes all risk associated with this simulation tool.\nCopyright 2025; M. Schindler"
+        text: "This simulator is only provided for demonstration purposes. The user assumes all risk associated with this simulation tool.\nCopyright 2026; M. Schindler"
         halign: "center"
         font_size: 13
         size_hint: 0.7, 0.1
         pos_hint: {'center_x': 0.5, 'y': 0.0}
 
-    ################################################
+    # -------------------------------------------- #
     # Section input table for feedstock properties #
-    ################################################
+    # -------------------------------------------- #
     Label:
         text: 'Feedstock Properties'
         font_size: 20
@@ -303,9 +317,10 @@
         text: 'wt.%'
         pos_hint: {'x': 0.39, 'y': 0.64}
 
-    ##################################################
+    # ---------------------------------------------- #
     # Section input table for operational parameters #
-    ##################################################
+    # ---------------------------------------------- #
+    
     Label:
         text: 'Operational Parameters'
         font_size: 20
@@ -426,9 +441,9 @@
         text: 'lb / ft[sup]3[/sup]'
         pos_hint: {'x': 0.39, 'y': 0.29}
 
-    ##########################################
+    # -------------------------------------- #
     # Section input table for bed parameters #
-    ##########################################
+    # -------------------------------------- #
 
     Label:
         text: 'Fixed Bed Parameters'
@@ -479,9 +494,10 @@
         pos_hint: {'x': 0.35, 'y': 0.13}
         on_press: root.calculate()
   
-    ##################################################
+    # ---------------------------------------------- #
     # Section output table for simulation parameters #
-    ##################################################
+    # ---------------------------------------------- #
+    
     Label:
         text: 'Time on Stream'
         font_size: 20

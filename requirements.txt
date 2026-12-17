@@ -1,2 +1,4 @@
 kivy>=2.1.0
-numpy>=2.0
+logging
+numpy
+pydantic
